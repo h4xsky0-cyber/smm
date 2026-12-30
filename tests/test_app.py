@@ -97,3 +97,13 @@ def test_transaction_id_duplicate_rejected(client, app, user_id):
         method_id = method.id
     response = client.post("/app/wallet", data={"payment_method_id": method_id, "amount": "100", "transaction_id": "duplicate-1"}, follow_redirects=True)
     assert b"already been submitted" in response.data
+
+
+def test_sqlalchemy_mappers_configure_without_ambiguous_user_deposit_join(app):
+    from sqlalchemy.orm import configure_mappers
+
+    with app.app_context():
+        configure_mappers()
+        relationship = User.__mapper__.relationships["deposits"]
+        assert {column.name for column in relationship.local_columns} == {"id"}
+        assert {column.name for column in relationship.remote_side} == {"user_id"}

@@ -38,7 +38,7 @@ class User(UserMixin, TimestampMixin, db.Model):
     social_accounts = db.relationship("SocialAccount", back_populates="user", cascade="all, delete-orphan")
     campaigns = db.relationship("Campaign", back_populates="user", cascade="all, delete-orphan")
     wallet = db.relationship("Wallet", back_populates="user", uselist=False, cascade="all, delete-orphan")
-    deposits = db.relationship("Deposit", back_populates="user", cascade="all, delete-orphan")
+    deposits = db.relationship("Deposit", back_populates="user", foreign_keys="Deposit.user_id", cascade="all, delete-orphan")
     notifications = db.relationship("Notification", back_populates="user", cascade="all, delete-orphan")
     tickets = db.relationship("SupportTicket", back_populates="user", cascade="all, delete-orphan")
     orders = db.relationship("Order", back_populates="user", cascade="all, delete-orphan")
