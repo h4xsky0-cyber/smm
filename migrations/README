@@ -1,0 +1,4 @@
+NEXORA SMM database migrations are managed by Flask-Migrate/Alembic.
+Apply with: flask --app wsgi:app db upgrade
+Create future revisions after editing models with: flask --app wsgi:app db migrate -m "describe change"
+Review generated migration scripts before applying them.
